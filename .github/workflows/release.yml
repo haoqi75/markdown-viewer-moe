@@ -40,13 +40,14 @@ jobs:
           ref: ${{ steps.get_tag.outputs.tag_name }}
           fetch-depth: 0
 
-      - name: Setup pnpm, Node.js and install Dependencies
-        uses: pnpm/setup@v3
-        with:
-          cache: true
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
 
       - name: Run tests
-        run: pnpm test
+        run: bun run test
 
       - name: Publish test summary
         if: always()
@@ -68,7 +69,7 @@ jobs:
 
       - name: Build page and tools for release
         id: build
-        run: pnpm run build:release
+        run: bun run build:release
 
       - name: Publish build summary
         if: always()
@@ -77,7 +78,7 @@ jobs:
           if [ -z "$SUMMARY" ]; then
             exit 0
           fi
-          VERSION=$(node -p "require('./package.json').version" 2>/dev/null || echo unknown)
+          VERSION=$(bun -p "require('./package.json').version" 2>/dev/null || echo unknown)
           COMMIT=$(git rev-parse --short HEAD 2>/dev/null || echo unknown)
           {
             echo "## 📦 Release build result"
@@ -99,7 +100,7 @@ jobs:
         id: get_tools_version
         run: |
           if [ "${{ github.event_name }}" = "push" ]; then
-            TOOLS_VERSION=$(node -p "require('./tools/package.json').version")
+            TOOLS_VERSION=$(bun -p "require('./tools/package.json').version")
             echo "tools_version=v${TOOLS_VERSION}" >> $GITHUB_OUTPUT
             echo "Tools version: v${TOOLS_VERSION}"
           fi

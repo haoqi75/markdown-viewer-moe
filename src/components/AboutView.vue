@@ -34,7 +34,7 @@ const features = [
   },
 ];
 
-const tags = ['Vue 3', 'Vite', 'TypeScript', 'SCSS', 'marked', 'Prism.js', 'Gulp', 'pnpm'];
+const tags = ['Vue 3', 'Vite', 'TypeScript', 'SCSS', 'marked', 'Prism.js', 'Gulp', 'Bun'];
 </script>
 
 <template>

@@ -104,22 +104,28 @@ function inlineViteAssets(html) {
   return output;
 }
 
-async function packRelease() {
+function packRelease(done) {
   if (!fs.existsSync(serverHtmlPath)) {
-    throw new Error(`Release 打包失败：${serverHtmlPath} 不存在，请先运行 pnpm build`);
+    done(new Error(`Release 打包失败：${serverHtmlPath} 不存在，请先运行 bun run build`));
+    return;
   }
 
-  const html = fs.readFileSync(serverHtmlPath, 'utf8');
-  const releaseHtml = inlineViteAssets(html);
+  try {
+    const html = fs.readFileSync(serverHtmlPath, 'utf8');
+    const releaseHtml = inlineViteAssets(html);
 
-  fs.mkdirSync(path.dirname(releasePath), { recursive: true });
-  fs.writeFileSync(releasePath, releaseHtml, 'utf8');
+    fs.mkdirSync(path.dirname(releasePath), { recursive: true });
+    fs.writeFileSync(releasePath, releaseHtml, 'utf8');
 
-  console.log(`✅ Release 单文件已生成: ${releasePath} (${Buffer.byteLength(releaseHtml)} 字节)`);
+    console.log(`✅ Release 单文件已生成: ${releasePath} (${Buffer.byteLength(releaseHtml)} 字节)`);
+    done();
+  } catch (error) {
+    done(error);
+  }
 }
 
-async function minifyRelease() {
-  await minifyDistHtmlFile(path.basename(releasePath));
+function minifyRelease(done) {
+  minifyDistHtmlFile(path.basename(releasePath)).then(() => done(), done);
 }
 
 export { minifyRelease as 'minify-html' };

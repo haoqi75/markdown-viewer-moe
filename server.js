@@ -13,7 +13,7 @@ const PORT = process.env.PORT || 8080;
 
 // ===== Check if dist folder exists =====
 if (!fs.existsSync(DIST_DIR)) {
-    console.error('\x1b[31m%s\x1b[0m', '❌ Error: dist/server folder does not exist! Run pnpm build first.');
+    console.error('\x1b[31m%s\x1b[0m', '❌ Error: dist/server folder does not exist! Run bun run build first.');
     process.exit(1);
 }
 

@@ -1,6 +1,6 @@
 'use strict';
 
-import { test } from 'node:test';
+import { test } from 'bun:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -14,10 +14,10 @@ const SERVER_DIR = path.join(ROOT, 'dist', 'server');
 const SERVER_HTML = path.join(SERVER_DIR, 'index.html');
 const SERVER_ABOUT = path.join(SERVER_DIR, 'about.html');
 const RELEASE_HTML = path.join(ROOT, 'dist', 'index.html');
-const PNPM = process.platform === 'win32' ? 'pnpm.cmd' : 'pnpm';
+const BUN = process.platform === 'win32' ? 'bun.exe' : 'bun';
 
-function runPnpm(script) {
-    execFileSync(PNPM, ['run', script], {
+function runBun(script) {
+    execFileSync(BUN, ['run', script], {
         cwd: ROOT,
         encoding: 'utf8',
         stdio: 'pipe',
@@ -25,7 +25,7 @@ function runPnpm(script) {
     });
 }
 
-test('V2 构建：Vite 多文件输出与 Gulp 单文件 Release', { timeout: 120000 }, () => {
+test('V2 构建：Vite 多文件输出与 Gulp 单文件 Release', () => {
     const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
     const gulpSource = fs.readFileSync(path.join(ROOT, 'gulpfile.js'), 'utf8');
     assert.match(pkg.scripts['build:release'], /gulp release/, 'Release 构建应由 Gulp 执行');
@@ -33,7 +33,7 @@ test('V2 构建：Vite 多文件输出与 Gulp 单文件 Release', { timeout: 12
     assert.match(gulpSource, /as 'minify-html'/, '应提供 gulp minify-html 任务');
     assert.match(gulpSource, /gulp\.series\(packRelease, minifyRelease\)/, 'release 任务应自动压缩');
 
-    runPnpm('build:release');
+    runBun('build:release');
 
     assert.ok(fs.existsSync(SERVER_HTML), '缺少 dist/server/index.html');
 
@@ -64,7 +64,7 @@ test('V2 构建：Vite 多文件输出与 Gulp 单文件 Release', { timeout: 12
     assert.ok(releaseHtml.includes('?p=about'), 'Release 未嵌入关于页路由');
     assert.ok(releaseHtml.includes('纯静态的 Markdown 阅读器'), 'Release 未嵌入关于页内容');
 
-    runPnpm('build');
+    runBun('build');
 
     assert.ok(fs.existsSync(SERVER_ABOUT), '缺少 dist/server/about.html');
     const aboutHtml = fs.readFileSync(SERVER_ABOUT, 'utf8');

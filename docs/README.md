@@ -7,8 +7,8 @@
 在仓库根目录执行：
 
 ```bash
-pnpm install
-pnpm dev:docs
+bun install
+bun run dev:docs
 ```
 
 默认地址为 <http://localhost:5173>。
@@ -16,7 +16,7 @@ pnpm dev:docs
 ## 构建
 
 ```bash
-pnpm build:docs
+bun run build:docs
 ```
 
 产物输出到 `docs/.vitepress/dist/`。构建会通过 pagefind 生成搜索索引；pagefind 暂不支持 Android/Termux 的 `android-arm64`，在这些平台上可能需要在桌面系统或 CI 中构建。

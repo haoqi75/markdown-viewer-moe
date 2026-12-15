@@ -3,7 +3,7 @@
 [![GitHub Release](https://img.shields.io/github/v/release/haoqi75/markdown-viewer-moe?display_name=release&logo=github&style=for-the-badge)](https://github.com/haoqi75/markdown-viewer-moe/releases/latest)
 [![Codeberg Release](https://img.shields.io/gitea/v/release/haoqi75/markdown-viewer-moe?gitea_url=https%3A%2F%2Fcodeberg.org%2F&display_name=release&style=for-the-badge&logo=Codeberg)](https://codeberg.org/haoqi75/markdown-viewer-moe/releases/latest)
 
-如果你不想安装 Node.js 和 pnpm，可以直接下载构建好的文件。
+如果你不想安装 Bun，可以直接下载构建好的文件。
 
 ## Release 里有什么
 
@@ -85,7 +85,7 @@ Get-FileHash .\index.html -Algorithm MD5
 ## 自己构建
 
 ```bash
-pnpm build:release
+bun run build:release
 ```
 
 主程序 Release 会生成单文件 `dist/index.html`。

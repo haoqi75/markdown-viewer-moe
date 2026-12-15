@@ -1,5 +1,8 @@
 import { defineConfig } from 'vitepress'
 import { chineseSearchOptimize, pagefindPlugin } from 'vitepress-plugin-pagefind'
+import { fileURLToPath } from 'node:url'
+
+const pagefindOutDir = fileURLToPath(new URL('./dist', import.meta.url))
 
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
@@ -49,7 +52,7 @@ export default defineConfig({
       toClose: '关闭',
       searchBy: '基于',
       // forceLanguage: 'zh-cn',
-      // indexingCommand: 'pagefind --site "./.vitepress/dist" --output-path "./.vitepress/dist/pagefind" --exclude-selectors "div.aside, a.header-anchor"',
+      indexingCommand: `bunx pagefind --site "${pagefindOutDir}" --exclude-selectors "div.aside, a.header-anchor"`,
       customSearchQuery: chineseSearchOptimize
     })],
   },

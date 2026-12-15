@@ -53,7 +53,7 @@ const FEATURES = [
   },
 ];
 
-const TECH_TAGS = ['React 19', 'Vite 6', 'Tailwind 4', 'TypeScript', 'lucide-react', 'Gulp', 'pnpm'];
+const TECH_TAGS = ['React 19', 'Vite 6', 'Tailwind 4', 'TypeScript', 'lucide-react', 'Gulp', 'Bun'];
 
 const LINKS = [
   { label: '主站', href: 'https://moe520.cc.cd/' },

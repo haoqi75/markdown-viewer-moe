@@ -80,7 +80,7 @@ features:
     details: config.json 轻松设置默认文档和别名映射
   - icon: 🔧
     title: 开发友好
-    details: Vite + Vue 3 + TypeScript + SCSS，`pnpm dev` 实时预览 + 热重载
+    details: Vite + Vue 3 + TypeScript + SCSS，`bun run dev` 实时预览 + 热重载
   - icon: 📦
     title: 双形态交付
     details: 生产版多文件输出到 dist/server，Release 版由 Gulp 打包并经 minify-html.js 压缩为单文件

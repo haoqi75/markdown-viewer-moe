@@ -11,8 +11,7 @@ outline: doc
 ## 这是什么作品
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-pink.svg?style=for-the-badge)
-[![Node.js](https://img.shields.io/badge/Node.js-v26.13.1-green?logo=node.js&style=for-the-badge)](https://nodejs.org)
-[![pnpm](https://img.shields.io/badge/pnpm-12.23.0-blue?logo=pnpm&style=for-the-badge)](https://pnpm.io)
+[![Bun](https://img.shields.io/badge/Bun-v1.4.5-black?logo=bun&style=for-the-badge)](https://bun.sh)
 [![Gulp](https://img.shields.io/badge/Gulp-5.0.1-red?logo=gulp&style=for-the-badge)](https://gulpjs.com)
 [![Platform](https://img.shields.io/badge/platform-Web-emerald.svg?style=for-the-badge&logo=codeforces)](https://moe520.cc.cd/)
 
@@ -49,7 +48,7 @@ Moe美化、强大功能的Markdown预览器
 - 🎨 **TOC 装饰** – 侧栏顶部 sit-down 吉祥物 + 可配置对话气泡
 - 🐱 **GitHub 图标** – 右上角猫咪图标直达仓库，吉祥物 hover 对话泡泡
 - ⚙️ **灵活配置** – `config.json` 轻松设置默认文档和别名映射
-- 🔧 **开发友好** – Vite + Vue 3 + TypeScript + SCSS，支持 `pnpm dev` 实时预览 + 热重载
+- 🔧 **开发友好** – Vite + Vue 3 + TypeScript + SCSS，支持 `bun run dev` 实时预览 + 热重载
 - 📦 **双形态交付** – 生产版多文件输出到 `dist/server/`，Release 版由 Gulp 打包并经 `minify-html.js` 压缩为单文件
 - 🏷️ **版本号页脚** – 页脚自动显示版本号和 Git 提交 hash，方便追踪部署版本
 - 📱 **移动端主题色** – 自动适配浏览器顶部主题色为萌粉色
@@ -70,7 +69,7 @@ Moe美化、强大功能的Markdown预览器
 - **[marked](https://marked.js.org/)** + **[Prism.js](https://prismjs.com/)** – README 渲染与代码高亮
 - **[Sass (SCSS)](https://sass-lang.com/)** – 样式
 - **[Gulp](https://gulpjs.com/)** – Release 单文件内联
-- **[pnpm](https://pnpm.io/)** – 包管理（固定 12.23.0）
+- **[Bun](https://bun.sh/)** – 包管理、运行时与测试（固定 1.4.5）
 - **[VitePress](https://vitepress.dev/)** + **[pagefind](https://pagefind.app/)** – 文档站与搜索
 - **React 19 + Vite 6 + Tailwind 4 + TypeScript** – JSON 配置编辑器
 

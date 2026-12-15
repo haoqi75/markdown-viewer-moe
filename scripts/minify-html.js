@@ -77,7 +77,7 @@ async function resolveTargets(inputPattern) {
 }
 
 async function main() {
-  // 获取命令行参数：node scripts/minify-html.js tools.html -> process.argv[2] 为 'tools.html'
+  // 获取命令行参数：bun scripts/minify-html.js tools.html -> process.argv[2] 为 'tools.html'
   const inputPattern = process.argv[2] || 'index.html';
   const targets = await resolveTargets(inputPattern);
 

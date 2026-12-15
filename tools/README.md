@@ -79,23 +79,23 @@
 
 ### 快速开发
 ```bash
-# 1. 安装项目依赖
-pnpm install
+# 1. 在仓库根目录安装依赖
+bun install
 
 # 2. 启动本地开发服务 (默认运行在 3000 端口)
-pnpm run dev
+bun run dev:tools
 ```
 
 ### 生成单网页发布版
 如果你想打包出一个完全单网页、可以双击在任何无网电脑、或托管在任意静态空间的单网页工具包：
 ```bash
-# 先执行 tsc 类型检查，再构建并打包 tools.html
-pnpm run build:html
+# 从仓库根目录执行：类型检查、Vite 构建、注入图标并压缩 tools.html
+bun run build:tools
 ```
 构建完成后，在 `/dist` 目录下将会产出 `tools.html`。
 
 > [!WARNING]
-> 运行构建以后会出现页面标签不显示图标的问题，请在作品根目录运行 `node scripts/copy-tools.js` 来注射图标。
+> 如果只在 `tools/` 内单独运行 `bun run build:html`，产物不会自动注入图标；请在仓库根目录运行 `bun scripts/copy-tools.js` 补上图标。
 
 ---
 

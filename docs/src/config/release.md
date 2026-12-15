@@ -52,7 +52,7 @@
 ## 自己构建
 
 ```bash
-pnpm build:release
+bun run build:release
 ```
 
 会生成：

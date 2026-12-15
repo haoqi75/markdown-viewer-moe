@@ -1,6 +1,6 @@
 # 测试
 
-`pnpm test` 使用 Node 内置 `node:test`，通过 `scripts/run-tests.js` 串行执行，并在仓库根目录生成 `validation.txt`（已 gitignore）。
+`bun run test` 使用 Bun 内置测试运行器，通过 `scripts/run-tests.js` 串行执行，并在仓库根目录生成 `validation.txt`（已 gitignore）。
 
 ## 测试文件
 
@@ -10,5 +10,5 @@
 
 ## 说明
 
-- 测试会依次执行 `pnpm build:release` 和 `pnpm build`，因此会重建 `dist/server/`（含 `about.html`）和由 Gulp `minify-html` 任务压缩的 `dist/index.html`。
-- 运行测试前请确保已执行 `pnpm install`。
+- 测试会依次执行 `bun run build:release` 和 `bun run build`，因此会重建 `dist/server/`（含 `about.html`）和由 Gulp `minify-html` 任务压缩的 `dist/index.html`。
+- 运行测试前请确保已执行 `bun install`。

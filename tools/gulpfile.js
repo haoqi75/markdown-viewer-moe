@@ -7,13 +7,8 @@ import { execSync } from 'child_process';
 function buildSingleHtml(cb) {
   try {
     console.log('正在执行 Vite 生产环境编译...');
-    // Run build with automatic fallback between pnpm and npm
-    try {
-      execSync('pnpm run build', { stdio: 'inherit' });
-    } catch (error) {
-      console.log('⚠️ pnpm 执行失败或未找到，正在尝试使用 npm 运行编译...');
-      execSync('npm run build', { stdio: 'inherit' });
-    }
+    // Run the Vite build with Bun
+    execSync('bun run build', { stdio: 'inherit' });
 
     console.log('编译成功！正在将 JS 和 CSS 文件注入单个 tools.html...');
 
