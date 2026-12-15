@@ -2,7 +2,7 @@ import gulp from 'gulp';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { minifyDistHtmlFile } from './scripts/minify-html.js';
+import { minifyDistHtmlFile } from './scripts/minify-html.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);

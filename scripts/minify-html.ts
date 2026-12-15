@@ -9,9 +9,9 @@ const __dirname = path.dirname(__filename);
 
 /**
  * 压缩项目根目录 dist 下的 HTML 文件并覆盖原文件
- * @param {string} targetFileName - dist 目录下的文件名，默认 'index.html'
+ * @param targetFileName - dist 目录下的文件名，默认 'index.html'
  */
-async function minifyDistHtmlFile(targetFileName = 'index.html') {
+async function minifyDistHtmlFile(targetFileName = 'index.html'): Promise<void> {
   // 防止传入带路径的参数导致越界，只取文件名
   const safeFileName = path.basename(targetFileName);
   const resolvedPath = path.join(__dirname, '..', 'dist', safeFileName);
@@ -53,14 +53,14 @@ async function minifyDistHtmlFile(targetFileName = 'index.html') {
   }
 }
 
-function globToRegExp(pattern) {
+function globToRegExp(pattern: string): RegExp {
   const escaped = pattern
     .replace(/[.+^${}()|[\]\\]/g, '\\$&')
     .replace(/\*/g, '.*');
   return new RegExp(`^${escaped}$`);
 }
 
-async function resolveTargets(inputPattern) {
+async function resolveTargets(inputPattern: string): Promise<string[]> {
   if (!inputPattern.includes('*')) {
     return [inputPattern];
   }
@@ -76,8 +76,8 @@ async function resolveTargets(inputPattern) {
   return files;
 }
 
-async function main() {
-  // 获取命令行参数：bun scripts/minify-html.js tools.html -> process.argv[2] 为 'tools.html'
+async function main(): Promise<void> {
+  // 获取命令行参数：bun scripts/minify-html.ts tools.html -> process.argv[2] 为 'tools.html'
   const inputPattern = process.argv[2] || 'index.html';
   const targets = await resolveTargets(inputPattern);
 
@@ -86,11 +86,11 @@ async function main() {
   }
 }
 
-const isMain = process.argv[1] && path.resolve(process.argv[1]) === __filename;
+const isMain = Boolean(process.argv[1] && path.resolve(process.argv[1]) === __filename);
 
 if (isMain) {
-  main().catch((error) => {
-    console.error(error.message || error);
+  main().catch((error: unknown) => {
+    console.error(error instanceof Error ? (error.message || error) : error);
     process.exitCode = 1;
   });
 }

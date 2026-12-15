@@ -85,7 +85,7 @@ bun run build:tools-release
 
 ## 运行本地服务器
 
-`bun run start` 会通过 `server.js` 托管 V2 的生产构建目录 `dist/server/`：
+`bun run start` 会通过 `server.ts` 托管 V2 的生产构建目录 `dist/server/`：
 
 ```bash
 bun run build

@@ -95,7 +95,7 @@ bun run build:tools
 构建完成后，在 `/dist` 目录下将会产出 `tools.html`。
 
 > [!WARNING]
-> 如果只在 `tools/` 内单独运行 `bun run build:html`，产物不会自动注入图标；请在仓库根目录运行 `bun scripts/copy-tools.js` 补上图标。
+> 如果只在 `tools/` 内单独运行 `bun run build:html`，产物不会自动注入图标；请在仓库根目录运行 `bun scripts/copy-tools.ts` 补上图标。
 
 ---
 

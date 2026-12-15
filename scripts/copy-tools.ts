@@ -4,10 +4,18 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+interface ToolsPackageJson {
+    version?: string;
+}
+
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-function fileToDataUri(filePath) {
+function getErrorMessage(error: unknown): string {
+    return error instanceof Error ? error.message : String(error);
+}
+
+function fileToDataUri(filePath: string): string {
     const ext = path.extname(filePath).toLowerCase();
     let mime = 'image/png';
 
@@ -18,7 +26,7 @@ function fileToDataUri(filePath) {
     return `data:${mime};base64,${data.toString('base64')}`;
 }
 
-function injectIntoHead(html, tags) {
+function injectIntoHead(html: string, tags: string[]): string {
     const headCloseIndex = html.indexOf('</head>');
     if (headCloseIndex === -1) {
         console.warn('⚠️ HTML 中未找到 </head>，跳过注入。');
@@ -35,16 +43,16 @@ const iconPath = path.join(projectRoot, 'tools', 'public', 'icon.png');
 const args = process.argv.slice(2);
 const isRelease = args.includes('--release');
 
-let destFileName;
+let destFileName: string;
 if (isRelease) {
     try {
         const pkgPath = path.join(projectRoot, 'tools', 'package.json');
-        const pkg = JSON.parse(fs.readFileSync(pkgPath, 'utf-8'));
+        const pkg = JSON.parse(fs.readFileSync(pkgPath, 'utf-8')) as ToolsPackageJson;
         if (!pkg.version) throw new Error('package.json 中未找到 version 字段');
         destFileName = `tools-v${pkg.version}.html`;
         console.log(`📌 版本：${pkg.version}，输出带版本号的文件`);
-    } catch (err) {
-        console.error(`❌ 无法读取版本号：${err.message}`);
+    } catch (error) {
+        console.error(`❌ 无法读取版本号：${getErrorMessage(error)}`);
         process.exit(1);
     }
 } else {
@@ -63,7 +71,7 @@ if (!fs.existsSync(destDir)) {
     console.log(`📁 已创建文件夹：${destDir}`);
 }
 
-let iconTags = [];
+const iconTags: string[] = [];
 if (fs.existsSync(iconPath)) {
     iconTags.push(`<link rel="icon" type="image/png" href="${fileToDataUri(iconPath)}">`);
     console.log(`✅ 准备注入 Tools 图标：${iconPath}`);
@@ -74,8 +82,8 @@ if (fs.existsSync(iconPath)) {
 try {
     fs.copyFileSync(src, dest);
     console.log(`✅ 已复制：${src} -> ${dest}`);
-} catch (err) {
-    console.error(`❌ 复制失败：${err.message}`);
+} catch (error) {
+    console.error(`❌ 复制失败：${getErrorMessage(error)}`);
     process.exit(1);
 }
 
@@ -84,8 +92,8 @@ if (iconTags.length > 0) {
         const htmlContent = fs.readFileSync(dest, 'utf-8');
         fs.writeFileSync(dest, injectIntoHead(htmlContent, iconTags), 'utf-8');
         console.log('🔧 已向 <head> 注入 Tools 图标');
-    } catch (err) {
-        console.error(`❌ 图标注入失败：${err.message}`);
+    } catch (error) {
+        console.error(`❌ 图标注入失败：${getErrorMessage(error)}`);
         process.exit(1);
     }
 }

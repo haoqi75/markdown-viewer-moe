@@ -4,13 +4,13 @@
 
 ```bash
 bun install             # install deps (Bun 1.4.5; pin in package.json)
-bun run test            # Bun test runner via scripts/run-tests.js → also writes validation.txt (gitignored)
+bun run test            # Bun test runner via scripts/run-tests.ts → also writes validation.txt (gitignored)
 
 bun run dev             # Vite + Vue dev server on :8520
 bun run build           # Vite production build → dist/server/ (index.html + about.html)
 bun run build:release   # Vite build + Gulp inline + minify → dist/index.html
 bun run minify-html     # re-minify dist/index.html only
-bun run start           # serve dist/server/ with server.js
+bun run start           # serve dist/server/ with server.ts
 
 # tools/ workspace (moe-json-editor, React/Vite/TS config editor)
 bun run build:tools         # tools typecheck + Vite build → single tools.html, then copy to dist/tools.html
@@ -58,14 +58,14 @@ This repo is Bun-only: do not reintroduce Node.js/pnpm runtime requirements, `.n
 | `src/env.d.ts` | Vite/Vue/global version types |
 | `vite.config.ts` | Vite root `src`; outDir `dist/server`; base `./`; normal builds include `index.html` + `about.html`, release builds only `index.html`; serves/copies root `images/` for README images |
 | `gulpfile.js` | Inlines Vite CSS/JS and linked image assets into `dist/index.html` |
-| `server.js` | Static server for `dist/server/` |
+| `server.ts` | Static server for `dist/server/` |
 
 Build pipeline:
 
 1. Normal `vite build` compiles `src/index.html` and `src/about.html` into `dist/server/` + hashed `assets/`; `about.html` is directly accessible on the production server.
 2. `bun run build:release` runs Vite in `release` mode (only the main entry), then Gulp inlines CSS/JS and linked images into `dist/index.html`.
 3. The release bundle includes `AboutView`, so `dist/index.html?p=about` works without a separate `about.html` file. Normal production uses `dist/server/about.html`.
-4. Gulp's `minify-html` task calls `scripts/minify-html.js` to compress the final Release HTML; `gulp release` includes it by default.
+4. Gulp's `minify-html` task calls `scripts/minify-html.ts` to compress the final Release HTML; `gulp release` includes it by default.
 5. The release artifact is a single minified file in `dist/`; production is multi-file in `dist/server/`.
 
 The v2 app currently renders the repository root `README.md` as the homepage. `marked` handles Markdown and Prism handles code blocks. Relative README images use local `./images/` in normal builds and remote GitHub raw URLs in `--mode release` builds, keeping the release HTML self-contained apart from those external images.
@@ -75,8 +75,8 @@ Legacy viewer features (routing, TOC, themes, RAW copy, update checker) are **no
 ## tools/ build pipeline (`tools/gulpfile.js`)
 
 - `build:html` first runs `tsc --noEmit`, then gulp runs `vite build`, inlines all `/assets/*.css` and `/assets/*.js` into one `dist/index.html`, inlines `public/icon.png` as base64, and replaces `__APP_VERSION__` with `tools/package.json` version → `tools/dist/tools.html`
-- `scripts/copy-tools.js` copies it to root `dist/tools.html` (or `dist/tools-<version>.html` with `--release`) and injects the Tools icon from `tools/public/icon.png`
-- `scripts/minify-html.js` minifies copied Tools HTML; it supports `tools-v*.html` globs
+- `scripts/copy-tools.ts` copies it to root `dist/tools.html` (or `dist/tools-<version>.html` with `--release`) and injects the Tools icon from `tools/public/icon.png`
+- `scripts/minify-html.ts` minifies copied Tools HTML; it supports `tools-v*.html` globs
 
 ## Docs site (`docs/`)
 

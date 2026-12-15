@@ -1,11 +1,10 @@
 #!/usr/bin/env bun
-'use strict';
 
 /**
  * 运行 tests/ 下的全部测试，并在仓库根目录生成 validation.txt。
  *
  * 用法:
- *   bun scripts/run-tests.js
+ *   bun scripts/run-tests.ts
  *   bun run test
  *
  * validation.txt 已被 .gitignore 忽略，用于本地/CI 留档。
@@ -17,6 +16,29 @@ import path from 'node:path';
 import { spawn, execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
+interface PackageJson {
+    name?: string;
+    version?: string;
+    packageManager?: string;
+}
+
+interface JunitCase {
+    name: string;
+    failed: boolean;
+}
+
+interface TestSummary {
+    tests: number;
+    suites: number;
+    pass: number;
+    fail: number;
+    skipped: number;
+    durationMs: number;
+    cases: JunitCase[];
+}
+
+type ExitSignal = string | null;
+
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, '..');
@@ -24,31 +46,35 @@ const VALIDATION_FILE = path.join(ROOT, 'validation.txt');
 const TEST_DIR = path.join(ROOT, 'tests');
 const TEST_TIMEOUT_MS = 120000;
 
-function readPackageJson() {
+function getErrorMessage(error: unknown): string {
+    return error instanceof Error ? error.message : String(error);
+}
+
+function readPackageJson(): PackageJson {
     try {
-        return JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
-    } catch (error) {
+        return JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8')) as PackageJson;
+    } catch {
         return {};
     }
 }
 
-function getGitHash() {
+function getGitHash(): string {
     try {
         return execFileSync('git', ['rev-parse', '--short', 'HEAD'], {
             cwd: ROOT,
             encoding: 'utf8',
             stdio: ['ignore', 'pipe', 'ignore'],
         }).trim();
-    } catch (error) {
+    } catch {
         return 'unknown';
     }
 }
 
-function stripAnsi(value) {
+function stripAnsi(value: string): string {
     return value.replace(/\x1b\[[0-9;]*m/g, '');
 }
 
-function decodeXml(value = '') {
+function decodeXml(value = ''): string {
     return value
         .replace(/&quot;/g, '"')
         .replace(/&apos;/g, "'")
@@ -57,12 +83,12 @@ function decodeXml(value = '') {
         .replace(/&amp;/g, '&');
 }
 
-function getXmlAttr(attrs, name) {
+function getXmlAttr(attrs: string, name: string): string | null {
     const match = attrs.match(new RegExp(`\\b${name}="([^"]*)"`));
     return match ? decodeXml(match[1]) : null;
 }
 
-function parseJunit(xml) {
+function parseJunit(xml: string | null): TestSummary | null {
     if (!xml) return null;
 
     const rootMatch = xml.match(/<testsuites\b([^>]*)>/);
@@ -72,10 +98,10 @@ function parseJunit(xml) {
     const skipped = Number(getXmlAttr(rootAttrs, 'skipped') || 0);
     const time = Number(getXmlAttr(rootAttrs, 'time') || 0);
     const suites = (xml.match(/<testsuite\b/g) || []).length;
-    const cases = [];
+    const cases: JunitCase[] = [];
 
     const testcaseRegex = /<testcase\b([^>]*?)(?:\/>|>([\s\S]*?)<\/testcase>)/g;
-    let match;
+    let match: RegExpExecArray | null;
     while ((match = testcaseRegex.exec(xml)) !== null) {
         const body = match[2] || '';
         cases.push({
@@ -95,19 +121,28 @@ function parseJunit(xml) {
     };
 }
 
-function writeValidation(output, exitCode, signal, junitXml) {
+function writeValidation(
+    output: string,
+    exitCode: number | null,
+    signal: ExitSignal,
+    junitXml: string | null
+): void {
     const pkg = readPackageJson();
     const gitHash = getGitHash();
     const passed = exitCode === 0;
     const timestamp = new Date().toISOString();
-    const bunVersion = globalThis.Bun?.version || process.versions.bun || 'unknown';
+    const bunGlobal = globalThis as typeof globalThis & {
+        Bun?: { version?: string };
+    };
+    const versions = process.versions as Record<string, string | undefined>;
+    const bunVersion = bunGlobal.Bun?.version || versions.bun || 'unknown';
     const bunPinned = typeof pkg.packageManager === 'string'
         ? pkg.packageManager.replace(/^bun@/, '').split('+')[0]
         : 'unknown';
     const parsed = parseJunit(junitXml);
     const bunPass = stripAnsi(output).match(/(\d+)\s+pass/);
     const bunFail = stripAnsi(output).match(/(\d+)\s+fail/);
-    const summary = parsed || {
+    const summary: TestSummary = parsed || {
         tests: Number(bunPass?.[1] || 0) + Number(bunFail?.[1] || 0),
         suites: 0,
         pass: Number(bunPass?.[1] || 0),
@@ -159,7 +194,7 @@ function writeValidation(output, exitCode, signal, junitXml) {
     console.log(`\n📄 测试验证文件已生成: ${path.relative(ROOT, VALIDATION_FILE)}`);
 }
 
-function main() {
+function main(): void {
     if (!fs.existsSync(TEST_DIR)) {
         console.error('❌ 未找到 tests/ 目录');
         process.exit(1);
@@ -184,47 +219,47 @@ function main() {
     let output = '';
     let finalized = false;
 
-    function finalize(exitCode, signal) {
+    function finalize(exitCode: number | null, signal: ExitSignal): void {
         if (finalized) return;
         finalized = true;
 
-        let junitXml = null;
+        let junitXml: string | null = null;
         try {
             if (fs.existsSync(junitPath)) {
                 junitXml = fs.readFileSync(junitPath, 'utf8');
             }
         } catch (error) {
-            output += `\n[读取 JUnit 输出失败] ${error.message}\n`;
+            output += `\n[读取 JUnit 输出失败] ${getErrorMessage(error)}\n`;
         }
 
         try {
             writeValidation(output, exitCode, signal, junitXml);
         } catch (error) {
-            console.error(`⚠️ 生成 validation.txt 失败: ${error.message}`);
+            console.error(`⚠️ 生成 validation.txt 失败: ${getErrorMessage(error)}`);
         }
 
         try {
             fs.rmSync(junitDir, { recursive: true, force: true });
-        } catch (error) {
+        } catch {
             // 清理临时目录失败不影响测试结果
         }
 
         process.exitCode = exitCode === 0 ? 0 : 1;
     }
 
-    child.stdout.on('data', (chunk) => {
+    child.stdout?.on('data', (chunk: { toString(): string }) => {
         output += chunk.toString();
-        process.stdout.write(chunk);
+        process.stdout.write(chunk.toString());
     });
-    child.stderr.on('data', (chunk) => {
+    child.stderr?.on('data', (chunk: { toString(): string }) => {
         output += chunk.toString();
-        process.stderr.write(chunk);
+        process.stderr.write(chunk.toString());
     });
 
     child.on('close', (code, signal) => finalize(code, signal));
     child.on('error', (error) => {
-        output += `\n[无法启动测试进程] ${error.message}\n`;
-        console.error(`❌ 无法启动测试进程: ${error.message}`);
+        output += `\n[无法启动测试进程] ${getErrorMessage(error)}\n`;
+        console.error(`❌ 无法启动测试进程: ${getErrorMessage(error)}`);
         finalize(1, null);
     });
 }

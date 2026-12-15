@@ -29,7 +29,7 @@ test('V2 构建：Vite 多文件输出与 Gulp 单文件 Release', () => {
     const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
     const gulpSource = fs.readFileSync(path.join(ROOT, 'gulpfile.js'), 'utf8');
     assert.match(pkg.scripts['build:release'], /gulp release/, 'Release 构建应由 Gulp 执行');
-    assert.match(gulpSource, /from '\.\/scripts\/minify-html\.js'/, 'gulpfile 应引入 minify-html');
+    assert.match(gulpSource, /from '\.\/scripts\/minify-html\.ts'/, 'gulpfile 应引入 minify-html');
     assert.match(gulpSource, /as 'minify-html'/, '应提供 gulp minify-html 任务');
     assert.match(gulpSource, /gulp\.series\(packRelease, minifyRelease\)/, 'release 任务应自动压缩');
 

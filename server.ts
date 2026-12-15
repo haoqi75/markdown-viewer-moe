@@ -1,4 +1,4 @@
-// server.js - Moe Style Static HTTP Server with 404 Page Support
+// server.ts - Moe Style Static HTTP Server with 404 Page Support
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -9,7 +9,7 @@ const __dirname = path.dirname(__filename);
 
 // ===== Configuration =====
 const DIST_DIR = path.join(__dirname, 'dist', 'server');
-const PORT = process.env.PORT || 8080;
+const PORT: number = Number(process.env.PORT) || 8080;
 
 // ===== Check if dist folder exists =====
 if (!fs.existsSync(DIST_DIR)) {
@@ -30,10 +30,10 @@ const c = {
         magenta: '\x1b[35m',
         cyan: '\x1b[36m',
     }
-};
+} as const;
 
 // ===== MIME Types =====
-const mimeTypes = {
+const mimeTypes: Record<string, string> = {
     '.html': 'text/html',
     '.css': 'text/css',
     '.js': 'application/javascript',
@@ -48,14 +48,14 @@ const mimeTypes = {
     '.xml': 'application/xml',
 };
 
-function getMimeType(ext) {
+function getMimeType(ext: string): string {
     return mimeTypes[ext] || 'application/octet-stream';
 }
 
 // ===== Logging (Moe Style) =====
-function logRequest(req, status, size, time) {
+function logRequest(req: http.IncomingMessage, status: number, size: number, time: number): void {
     const method = req.method;
-    const pathname = new URL(req.url, 'http://localhost').pathname;
+    const pathname = new URL(req.url || '/', 'http://localhost').pathname;
     const timestamp = new Date().toISOString();
 
     const statusColor = status >= 400 ? c.fg.red : c.fg.green;
@@ -79,7 +79,7 @@ function logRequest(req, status, size, time) {
 // ===== HTTP Server =====
 const server = http.createServer((req, res) => {
     const startTime = Date.now();
-    const parsedUrl = new URL(req.url, 'http://localhost');
+    const parsedUrl = new URL(req.url || '/', 'http://localhost');
     let pathname = parsedUrl.pathname;
 
     // Security: prevent directory traversal

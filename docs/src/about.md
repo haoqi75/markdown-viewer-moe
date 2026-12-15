@@ -49,7 +49,7 @@ Moe美化、强大功能的Markdown预览器
 - 🐱 **GitHub 图标** – 右上角猫咪图标直达仓库，吉祥物 hover 对话泡泡
 - ⚙️ **灵活配置** – `config.json` 轻松设置默认文档和别名映射
 - 🔧 **开发友好** – Vite + Vue 3 + TypeScript + SCSS，支持 `bun run dev` 实时预览 + 热重载
-- 📦 **双形态交付** – 生产版多文件输出到 `dist/server/`，Release 版由 Gulp 打包并经 `minify-html.js` 压缩为单文件
+- 📦 **双形态交付** – 生产版多文件输出到 `dist/server/`，Release 版由 Gulp 打包并经 `minify-html.ts` 压缩为单文件
 - 🏷️ **版本号页脚** – 页脚自动显示版本号和 Git 提交 hash，方便追踪部署版本
 - 📱 **移动端主题色** – 自动适配浏览器顶部主题色为萌粉色
 - ⋯ **移动端更多菜单** – 小屏下 GitHub、RAW、关于等页头图标收进「⋯」菜单，避免图标拥挤

@@ -83,7 +83,7 @@ features:
     details: Vite + Vue 3 + TypeScript + SCSS，`bun run dev` 实时预览 + 热重载
   - icon: 📦
     title: 双形态交付
-    details: 生产版多文件输出到 dist/server，Release 版由 Gulp 打包并经 minify-html.js 压缩为单文件
+    details: 生产版多文件输出到 dist/server，Release 版由 Gulp 打包并经 minify-html.ts 压缩为单文件
   - icon: 🏷️
     title: 版本号页脚
     details: 页脚自动显示版本号和 Git 提交 hash，方便追踪部署版本

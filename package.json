@@ -19,24 +19,24 @@
   "license": "MIT",
   "author": "haoqi75",
   "type": "module",
-  "main": "server.js",
+  "main": "server.ts",
   "packageManager": "bun@1.4.5",
   "engines": {
     "bun": ">=1.4.5"
   },
   "scripts": {
-    "test": "bun scripts/run-tests.js",
+    "test": "bun scripts/run-tests.ts",
     "dev": "vite --config vite.config.ts",
     "build": "vite build",
     "build:release": "vite build --mode release && gulp release",
-    "build:tools": "bun run --filter moe-json-editor build:html && bun scripts/copy-tools.js && bun scripts/minify-html.js tools.html",
-    "build:tools-release": "bun run --filter moe-json-editor build:html && bun scripts/copy-tools.js --release && bun scripts/minify-html.js tools-v*.html",
+    "build:tools": "bun run --filter moe-json-editor build:html && bun scripts/copy-tools.ts && bun scripts/minify-html.ts tools.html",
+    "build:tools-release": "bun run --filter moe-json-editor build:html && bun scripts/copy-tools.ts --release && bun scripts/minify-html.ts tools-v*.html",
     "build:docs": "vitepress build docs",
     "dev:tools": "bun run --filter moe-json-editor dev",
     "dev:docs": "vitepress dev docs",
     "lint:tools": "bun run --filter moe-json-editor lint",
     "minify-html": "gulp minify-html",
-    "start": "bun server.js",
+    "start": "bun server.ts",
     "preview:docs": "vitepress preview docs"
   },
   "dependencies": {

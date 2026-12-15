@@ -1,6 +1,6 @@
 # 测试
 
-`bun run test` 使用 Bun 内置测试运行器，通过 `scripts/run-tests.js` 串行执行，并在仓库根目录生成 `validation.txt`（已 gitignore）。
+`bun run test` 使用 Bun 内置测试运行器，通过 `scripts/run-tests.ts` 串行执行，并在仓库根目录生成 `validation.txt`（已 gitignore）。
 
 ## 测试文件
 
